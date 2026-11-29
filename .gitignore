@@ -1,0 +1,41 @@
+# ==============================================================================
+# SwipeMarket — .gitignore (Android Gradle + Node.js Express + Entorno)
+# ==============================================================================
+
+# Secretos y variables de entorno (NUNCA versionar)
+.env
+.env.*
+!.env.example
+*.jks
+*.keystore
+*.pem
+*.p12
+*.key
+
+# Android / Gradle / Kotlin / IDE
+SwipeMarket/.gradle/
+SwipeMarket/.kotlin/
+SwipeMarket/.idea/
+SwipeMarket/build/
+SwipeMarket/app/build/
+SwipeMarket/local.properties
+SwipeMarket/captures/
+SwipeMarket/.cxx/
+*.iml
+*.hprof
+*.apk
+*.aab
+
+# Node.js / Vercel / Backend
+swipemarket-api/node_modules/
+swipemarket-api/.vercel/
+swipemarket-api/npm-debug.log*
+swipemarket-api/uploads/
+
+# Sistema operativo y archivos temporales
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+*.tmp
+~$*.docx

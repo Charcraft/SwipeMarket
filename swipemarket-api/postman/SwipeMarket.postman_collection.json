@@ -1,0 +1,225 @@
+{
+  "info": {
+    "name": "SwipeMarket API REST v2",
+    "description": "Colección oficial de pruebas de endpoints para SwipeMarket (Fases 1 a 9 · UP Chiapas)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "https://swipemarket-api.vercel.app" },
+    { "key": "accessToken", "value": "" },
+    { "key": "refreshToken", "value": "" },
+    { "key": "productId", "value": "" },
+    { "key": "conversationId", "value": "" },
+    { "key": "dealId", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "0. Health & Catálogos",
+      "item": [
+        { "name": "GET /health", "request": { "method": "GET", "url": "{{baseUrl}}/health" } },
+        { "name": "GET /categories", "request": { "method": "GET", "url": "{{baseUrl}}/categories" } },
+        { "name": "GET /zones", "request": { "method": "GET", "url": "{{baseUrl}}/zones" } }
+      ]
+    },
+    {
+      "name": "1. Autenticación",
+      "item": [
+        {
+          "name": "POST /auth/login (Cliente)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\"email\":\"cliente@swipemarket.mx\",\"password\":\"Cliente123!\"}" },
+            "url": "{{baseUrl}}/auth/login"
+          }
+        },
+        {
+          "name": "POST /auth/login (Vendedor)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\"email\":\"vendedor@swipemarket.mx\",\"password\":\"Vendedor123!\"}" },
+            "url": "{{baseUrl}}/auth/login"
+          }
+        },
+        {
+          "name": "POST /auth/login (Admin)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\"email\":\"admin@swipemarket.mx\",\"password\":\"Admin1234!\"}" },
+            "url": "{{baseUrl}}/auth/login"
+          }
+        },
+        {
+          "name": "POST /auth/register",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\"full_name\":\"Alumno Prueba\",\"email\":\"prueba@upchiapas.edu.mx\",\"password\":\"Prueba1234!\",\"zone_id\":2,\"role\":\"client\"}" },
+            "url": "{{baseUrl}}/auth/register"
+          }
+        },
+        {
+          "name": "POST /auth/refresh",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\"refreshToken\":\"{{refreshToken}}\"}" },
+            "url": "{{baseUrl}}/auth/refresh"
+          }
+        },
+        {
+          "name": "GET /auth/me",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "url": "{{baseUrl}}/auth/me"
+          }
+        },
+        {
+          "name": "POST /auth/recover-password",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\"email\":\"cliente@swipemarket.mx\"}" },
+            "url": "{{baseUrl}}/auth/recover-password"
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Vendedores y Productos",
+      "item": [
+        {
+          "name": "GET /sellers/status",
+          "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }], "url": "{{baseUrl}}/sellers/status" }
+        },
+        {
+          "name": "GET /sellers/products",
+          "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }], "url": "{{baseUrl}}/sellers/products" }
+        },
+        {
+          "name": "GET /products (Feed paginado)",
+          "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }], "url": "{{baseUrl}}/products?page=1&limit=20" }
+        },
+        {
+          "name": "GET /products/swipe",
+          "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }], "url": "{{baseUrl}}/products/swipe?limit=10" }
+        },
+        {
+          "name": "POST /products",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{\"title\":\"Taza artesanal de barro\",\"description\":\"Taza hecha a mano lista para café de olla.\",\"price_mxn\":110,\"category_slug\":\"trastes\",\"tags\":[\"barro\",\"cafe\"]}" },
+            "url": "{{baseUrl}}/products"
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Swipe, Favoritos y Chat",
+      "item": [
+        {
+          "name": "POST /swipes",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }, { "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\"product_id\":\"{{productId}}\",\"direction\":\"like\"}" },
+            "url": "{{baseUrl}}/swipes"
+          }
+        },
+        {
+          "name": "GET /favorites",
+          "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }], "url": "{{baseUrl}}/favorites" }
+        },
+        {
+          "name": "POST /swipes/revisit",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }, { "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\"category\":\"all\"}" },
+            "url": "{{baseUrl}}/swipes/revisit"
+          }
+        },
+        {
+          "name": "GET /conversations",
+          "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }], "url": "{{baseUrl}}/conversations" }
+        },
+        {
+          "name": "POST /conversations",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }, { "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\"product_id\":\"{{productId}}\",\"initial_message\":\"Hola, ¿sigue disponible?\"}" },
+            "url": "{{baseUrl}}/conversations"
+          }
+        },
+        {
+          "name": "GET /conversations/:id/messages",
+          "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }], "url": "{{baseUrl}}/conversations/{{conversationId}}/messages?after=0" }
+        },
+        {
+          "name": "PUT /auto-reply",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }, { "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\"enabled\":true,\"message\":\"Hola, gracias por escribir. Te confirmo disponibilidad enseguida.\"}" },
+            "url": "{{baseUrl}}/auto-reply"
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Tratos, Calificaciones, Reportes y Admin",
+      "item": [
+        {
+          "name": "POST /deals",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }, { "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\"conversation_id\":\"{{conversationId}}\",\"meeting_note\":\"Parque Central, 5:00 pm\"}" },
+            "url": "{{baseUrl}}/deals"
+          }
+        },
+        {
+          "name": "PATCH /deals/:id/confirm",
+          "request": { "method": "PATCH", "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }], "url": "{{baseUrl}}/deals/{{dealId}}/confirm" }
+        },
+        {
+          "name": "POST /deals/:id/reviews",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }, { "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\"user_rating\":5,\"product_rating\":5,\"tags\":[\"Puntual\",\"Trato amable\"],\"comment\":\"Todo excelente.\"}" },
+            "url": "{{baseUrl}}/deals/{{dealId}}/reviews"
+          }
+        },
+        {
+          "name": "GET /admin/summary",
+          "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }], "url": "{{baseUrl}}/admin/summary" }
+        },
+        {
+          "name": "GET /admin/sellers?status=pending",
+          "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }], "url": "{{baseUrl}}/admin/sellers?status=pending" }
+        },
+        {
+          "name": "GET /admin/products?status=pending",
+          "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }], "url": "{{baseUrl}}/admin/products?status=pending" }
+        },
+        {
+          "name": "GET /admin/reports",
+          "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }], "url": "{{baseUrl}}/admin/reports" }
+        },
+        {
+          "name": "GET /admin/users",
+          "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }], "url": "{{baseUrl}}/admin/users" }
+        }
+      ]
+    }
+  ]
+}

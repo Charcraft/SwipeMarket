@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Tarjeta trasera inclinada (-13°) en AccentBlue (#1F4E8C) -->
+    <group
+        android:pivotX="54"
+        android:pivotY="56"
+        android:rotation="-13">
+        <path
+            android:fillColor="#1F4E8C"
+            android:strokeColor="#4A7BC4"
+            android:strokeWidth="1.2"
+            android:pathData="M33,31 L67,31 Q73,31 73,37 L73,75 Q73,81 67,81 L33,81 Q27,81 27,75 L27,37 Q27,31 33,31 Z" />
+    </group>
+
+    <!-- Sombra suave bajo la tarjeta frontal -->
+    <group
+        android:pivotX="55"
+        android:pivotY="57"
+        android:rotation="7">
+        <path
+            android:fillColor="#0C1428"
+            android:fillAlpha="0.35"
+            android:pathData="M37,32 L71,32 Q77,32 77,38 L77,76 Q77,82 71,82 L37,82 Q31,82 31,76 L31,38 Q31,32 37,32 Z" />
+    </group>
+
+    <!-- Tarjeta frontal blanca inclinada (+7°) con bolsa de compras trapezoidal -->
+    <group
+        android:pivotX="54"
+        android:pivotY="55"
+        android:rotation="7">
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M36,30 L70,30 Q76,30 76,36 L76,74 Q76,80 70,80 L36,80 Q30,80 30,74 L30,36 Q30,30 36,30 Z" />
+        <!-- Asa estilizada de bolsa de mercado -->
+        <path
+            android:strokeColor="#1F4E8C"
+            android:strokeWidth="3.0"
+            android:strokeLineCap="round"
+            android:pathData="M46.5,47 C46.5,38 59.5,38 59.5,47" />
+        <!-- Cuerpo trapezoidal de bolsa de compras (más ancho abajo) -->
+        <path
+            android:fillColor="#16213E"
+            android:pathData="M42.5,46.5 L63.5,46.5 Q65.5,46.5 66,48.5 L68,67.5 Q68.3,70.5 65.2,70.5 L40.8,70.5 Q37.7,70.5 38,67.5 L40,48.5 Q40.5,46.5 42.5,46.5 Z" />
+        <!-- Dos ojales blancos donde se sujeta el asa -->
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M46.5,50 A1.7,1.7 0 1,1 46.49,50 Z" />
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M59.5,50 A1.7,1.7 0 1,1 59.49,50 Z" />
+        <!-- Sonrisa / flecha swipe ámbar (#F4B400) dentro de la bolsa -->
+        <path
+            android:strokeColor="#F4B400"
+            android:strokeWidth="2.8"
+            android:strokeLineCap="round"
+            android:pathData="M46,59.5 Q53,64.5 60,59.5" />
+    </group>
+
+    <!-- Sello circular ValidGreen (#1FAE59) con palomita blanca -->
+    <path
+        android:fillColor="#1FAE59"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="2.4"
+        android:pathData="M73,26 A11,11 0 1,1 72.99,26 Z" />
+    <path
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="2.8"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M68.2,37.2 L71.6,40.5 L78.2,33.6" />
+</vector>
