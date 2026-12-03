@@ -1,0 +1,33 @@
+flowchart TB
+    subgraph UI["Capa de Presentación (ui/views/<modulo>/)"]
+        direction LR
+        SCR["*Screen.kt (Jetpack Compose)"] -->|Eventos de usuario| VM["*ViewModel.kt (StateFlow)"]
+        VM -->|Emite estado inmutable| UIS["*UiState.kt (data class)"]
+        UIS -.->|collectAsStateWithLifecycle| SCR
+    end
+    subgraph MOD["Capa de Dominio / Modelos (model/<dominio>/)"]
+        M1["model/auth · model/product · model/chat · model/deal · model/seller · model/admin · model/sync (1 clase por archivo)"]
+    end
+    subgraph DATA["Capa de Datos (data/)"]
+        direction TB
+        REP["data/repository/ (9 Repositorios: Auth, Catalog, Product, Swipe, Chat, Deal, Seller, Report, Admin)"]
+        subgraph LOC["Persistencia Local (Offline-First)"]
+            DAO["data/local/dao/ (7 DAOs separados)"]
+            ENT["data/local/entity/ (12 Entities separadas)"]
+            DB["SwipeMarketDatabase (Room)"]
+            SYNC["data/sync/ (SyncManager + SyncWorker)"]
+        end
+        subgraph REM["Servicio Remoto (REST)"]
+            API["data/remote/api/ (SwipeMarketApi, RetrofitClient, ApiResult, ApiError, ApiErrorMapper)"]
+            DTO["data/remote/dto/<dominio>/ (39 DTOs separados)"]
+        end
+        UTIL["util/ (TokenStorage Tink, NetworkMonitor, RecommendationEngine, HaversineUtil, Validators)"]
+    end
+    VM --> REP
+    VM --> M1
+    REP --> M1
+    REP --> DAO
+    DAO --> ENT --> DB
+    REP --> SYNC
+    REP --> API --> DTO
+    REP --> UTIL

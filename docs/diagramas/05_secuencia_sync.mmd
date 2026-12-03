@@ -1,0 +1,25 @@
+sequenceDiagram
+    participant U as Usuario (Compose)
+    participant VM as ViewModel + UiState
+    participant R as Repository
+    participant DB as Room (SQLite + SyncQueue)
+    participant WM as WorkManager (SyncWorker)
+    participant API as Vercel API + PostgreSQL
+
+    U->>VM: Acción (Swipe / Mensaje / Confirmar trato)
+    VM->>R: Ejecutar operación
+    R->>DB: Guardar localmente (estado PENDING)
+    DB-->>VM: Actualización inmediata (Flow)
+    VM-->>U: UI actualizada al instante (Offline-First)
+    alt Conexión disponible
+        R->>API: POST/PATCH con Bearer JWT
+        API-->>R: HTTP 200 (OK)
+        R->>DB: Marcar SYNCED
+    else Sin conexión
+        R->>DB: Encolar en pending_sync_queue
+        Note over WM: NetworkMonitor detecta red
+        WM->>DB: Leer acciones pendientes
+        WM->>API: Reenviar lote autenticado
+        API-->>WM: Confirmación HTTP 200
+        WM->>DB: Eliminar de cola y marcar SYNCED
+    end

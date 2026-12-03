@@ -1,0 +1,5 @@
+Package [com.upchiapas.swipemarket] (63bd4c1):
+versionCode=260200 minSdk=24 targetSdk=35
+versionName=26.2.0
+firstInstallTime=2026-12-02 22:48:53
+firstInstallTime=2026-12-02 22:48:53

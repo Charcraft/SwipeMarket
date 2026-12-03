@@ -1,0 +1,19 @@
+flowchart LR
+    subgraph GIT["Control de Versiones (GitHub)"]
+        DEV["Rama develop (Refactor MVVM + Pruebas)"] -->|Merge validado| MAIN["Rama main"]
+        MAIN --> TAG["Tag v26.2.0 + GitHub Release"]
+    end
+    subgraph BUILD["Compilación y Firma Android"]
+        GR["Gradle 9.6 + AGP 9.3.3 + R8"] --> KS["Firma Digital (KeyStore PKCS12 RSA-2048)"]
+        KS --> APK["SwipeMarket-26.2.0.apk"]
+        KS --> AAB["SwipeMarket-26.2.0.aab"]
+        APK --> VER["Verificación apksigner + jarsigner + SHA-256"]
+        AAB --> VER
+    end
+    subgraph PROD["Despliegue en Producción"]
+        VER --> TEL["Instalación en Dispositivo Android (API 24+)"]
+        API_REPO["swipemarket-api (Node.js/Express)"] --> VERCEL["Vercel Serverless HTTPS"]
+        VERCEL --> NEON[("Neon PostgreSQL SSL")]
+        TEL <-->|HTTPS REST + JWT| VERCEL
+    end
+    TAG --> GR

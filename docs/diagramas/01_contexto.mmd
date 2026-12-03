@@ -1,0 +1,8 @@
+flowchart LR
+    C["Cliente (18-40 años)"] -->|Swipe, Feed, Chat, Tratos| APP["SwipeMarket Android App (v26.2.0)"]
+    V["Vendedor Validado"] -->|Publicar, Auto-respuestas, Tratos| APP
+    A["Administrador"] -->|Moderar KYC, Productos y Reportes| APP
+    APP <-->|SQLite Local + Cola Sync| ROOM[("Room SQLite + DataStore/Tink")]
+    APP <-->|HTTPS REST + JWT| API["SwipeMarket API REST (Node.js + Express en Vercel)"]
+    API <-->|SQL SSL| PG[("PostgreSQL (Neon Cloud)")]
+    API -->|OTP Recuperación| SMTP["Servicio SMTP / Correo"]

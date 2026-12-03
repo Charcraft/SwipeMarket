@@ -1,9 +1,9 @@
 <div align="center">
   <img src="SwipeMarket/docs/evidencias/00_logo_swipemarket.png" alt="Logo SwipeMarket" width="112" />
-  <h1>SwipeMarket <code>v26.1.0</code></h1>
+  <h1>SwipeMarket <code>v26.2.0</code></h1>
   <p><strong>Marketplace local con descubrimiento tipo Swipe, chat interno y trato directo sin intermediarios.</strong></p>
   <p>
-    <img src="https://img.shields.io/badge/Versi%C3%B3n-v26.1.0-16213E?style=flat-square" alt="Versión v26.1.0" />
+    <img src="https://img.shields.io/badge/Versi%C3%B3n-v26.2.0-16213E?style=flat-square" alt="Versión v26.2.0" />
     <img src="https://img.shields.io/badge/Android-Kotlin%20%2B%20Compose%20M3-1F4E8C?style=flat-square" alt="Android Kotlin Compose" />
     <img src="https://img.shields.io/badge/Arquitectura-MVVM%20%2B%20Offline--First-1FAE59?style=flat-square" alt="MVVM Offline-First" />
     <img src="https://img.shields.io/badge/Backend-Node.js%20%2B%20PostgreSQL%20(Neon)-F4B400?style=flat-square" alt="Node.js PostgreSQL" />
@@ -13,10 +13,10 @@
 ---
 
 > **Proyecto académico — Universidad Politécnica de Chiapas**
-> - **Carrera:** Ingeniería en Software · **Grupo:** 4C
-> - **Asignatura:** Desarrollo de Aplicaciones Móviles
+> - **Carrera:** Ingeniería en Tecnologías de la Información e Innovación Digital · **Grupo:** 4° C
+> - **Asignatura:** Desarrollo de Aplicaciones Móviles · **Docente:** Montserrat Viridiana Rámos López
 > - **Autores:** Rey Emiliano Romero Suárez (`253439`) · Jahaziel Valencia Díaz (`253451`)
-> - **Versión actual:** `v26.1.0` (`año.cambios_primarios.cambios_secundarios`)
+> - **Versión actual:** `v26.2.0` (`año.cambios_primarios.cambios_secundarios`)
 
 ---
 
@@ -24,10 +24,10 @@
 
 | Recurso | Descripción |
 |---|---|
-| **[GUIA_DE_ESTUDIO.md](GUIA_DE_ESTUDIO.md)** | **Guía completa de estudio y exposición:** explica dónde está cada archivo, cómo funciona la API, las 2 bases de datos (Room + PostgreSQL), los 27 ViewModels, dependencias, seguridad, versionado `v26.1.0` y preguntas frecuentes de evaluación. |
-| **[Releases (`v26.1.0`)](https://github.com/Charcraft/SwipeMarket/releases/tag/v26.1.0)** | Descarga directa del instalador **`SwipeMarket-v26.1.0.apk`** listo para probar en cualquier teléfono Android 7.0+ (API 24+). |
-| **[Informe Técnico PDF](docs/SwipeMarket_Informe_Tecnico.pdf)** | Documento técnico formal (11 páginas) con arquitectura, esquema de datos, pruebas y 18 evidencias en dispositivo real ([versión Word](docs/SwipeMarket_Informe_Tecnico.docx)). |
-| **[CHANGELOG.md](CHANGELOG.md)** | Política de versionado `vAA.PRIMARIO.SECUNDARIO` e historial de liberación. |
+| **[Manual Técnico Oficial PDF](docs/Manual_Tecnico_SwipeMarket_26.2.0.pdf)** | **Manual técnico completo de entrega final U4** (apartados 01 al 10): arquitectura MVVM refactorizada, diagramas, modelo de datos, firma digital KeyStore, verificación `apksigner`/`jarsigner`, seguridad y evidencias reales. |
+| **[Releases (`v26.2.0`)](https://github.com/Charcraft/SwipeMarket/releases/tag/v26.2.0)** | Descarga directa de **`SwipeMarket-26.2.0.apk`** y **`SwipeMarket-26.2.0.aab`** firmados en modo Release (R8) listos para Android 7.0+ (API 24+). |
+| **[GUIA_DE_ESTUDIO.md](GUIA_DE_ESTUDIO.md)** | Guía de estudio y defensa técnica del proyecto (arquitectura MVVM, Room + PostgreSQL, seguridad y preguntas de evaluación). |
+| **[CHANGELOG.md](CHANGELOG.md)** | Política de versionado `vAA.PRIMARIO.SECUNDARIO` e historial de liberación (`v26.1.0` → `v26.2.0`). |
 | **[API en Producción](https://swipemarket-api.vercel.app/health)** | Servidor REST en vivo conectado a PostgreSQL en Neon (`GET /health`). |
 
 ---
@@ -71,30 +71,40 @@ flowchart LR
 
 ---
 
-## Estructura del repositorio
+## Estructura del repositorio (`v26.2.0`)
 
 ```text
 SwipeMarket/
 ├── README.md                          # Resumen ejecutivo y guía rápida (este archivo)
 ├── GUIA_DE_ESTUDIO.md                 # Guía detallada de estudio de todo el código y arquitectura
-├── CHANGELOG.md                       # Convención de versionado v26.1.0 e historial de cambios
-├── .gitignore                         # Reglas de exclusión (secretos, builds, node_modules)
+├── CHANGELOG.md                       # Convención de versionado v26.2.0 e historial de cambios
+├── .gitignore                         # Reglas de exclusión (secretos, keystore.properties, builds)
 ├── docs/
-│   ├── SwipeMarket_Informe_Tecnico.pdf   # Informe técnico final (11 páginas con evidencias)
-│   └── SwipeMarket_Informe_Tecnico.docx  # Versión editable en Word
+│   ├── Manual_Tecnico_SwipeMarket_26.2.0.pdf   # Manual Técnico Oficial U4 (apartados 01 al 10)
+│   ├── diagramas/                     # Diagramas de contexto, MVVM, navegación, ER, secuencia y despliegue
+│   └── evidencias/v26.2.0/            # Salidas reales de firma (apksigner, jarsigner, SHA-256 y verificación)
 ├── SwipeMarket/                       # Proyecto Android (Kotlin + Jetpack Compose + Room + MVVM)
-│   ├── app/build.gradle.kts           # Configuración Android (versionName = "26.1.0", minSdk 24)
+│   ├── app/build.gradle.kts           # Configuración Android (versionName = "26.2.0", versionCode = 260200, R8 + firma)
 │   ├── gradle/libs.versions.toml      # Catálogo centralizado de dependencias Android
-│   ├── docs/                          # Documentación técnica MVVM + 18 capturas en moto g53 5G
+│   ├── docs/evidencias/               # Capturas reales de ejecución en dispositivo Android
 │   └── app/src/main/java/com/upchiapas/swipemarket/
 │       ├── SwipeMarketApp.kt          # AppContainer (DI manual), Coil cache y SyncManager
 │       ├── MainActivity.kt            # Entry point edge-to-edge Material 3
-│       ├── model/                     # 5 archivos de modelos de dominio
-│       ├── data/                      # local (Room), remote (Retrofit/OkHttp), repository (8), sync
-│       ├── viewmodel/                 # 27 ViewModels dedicados (uno por cada vista)
+│       ├── model/                     # 25 modelos/enums (1 archivo por clase) en {admin,auth,chat,deal,product,seller,sync}/
+│       ├── data/
+│       │   ├── local/                 # SwipeMarketDatabase + dao/ (7 archivos) + entity/ (12 archivos)
+│       │   ├── remote/                # api/ (SwipeMarketApi, RetrofitClient, ApiResult, ApiError, ApiErrorMapper) + dto/ (39 archivos)
+│       │   ├── repository/            # 9 repositorios Offline-First (1 archivo por repositorio)
+│       │   └── sync/                  # SyncManager y SyncWorker (WorkManager)
 │       ├── navigation/                # AppNavGraph.kt (rutas tipadas para los 3 roles)
-│       ├── ui/                        # theme, components (BrandLogo, Design), views (13 archivos)
-│       └── util/                      # TokenStorage (Tink), NetworkMonitor, DomainUtils
+│       ├── ui/
+│       │   ├── theme/                 # Color.kt, Theme.kt, Type.kt
+│       │   ├── components/            # BrandLogo, DesignComponents, ProductAndStateComponents, RoleBottomBar
+│       │   └── views/                 # Presentación MVVM: cada módulo incluye Screen + *ViewModel.kt + *UiState.kt
+│       │       ├── common/            # AppViewModelExt.kt
+│       │       ├── auth/              # {splash, welcome, login, register, recover}/
+│       │       └── {admin, chat, deal, detail, feed, profile, seller, swipe}/
+│       └── util/                      # TokenStorage (Tink AES-256), NetworkMonitor, DomainUtils
 └── swipemarket-api/                   # Backend REST (Node.js + Express + PostgreSQL + Vercel)
     ├── package.json                   # Dependencias y versión 26.1.0
     ├── vercel.json                    # Configuración de despliegue serverless
