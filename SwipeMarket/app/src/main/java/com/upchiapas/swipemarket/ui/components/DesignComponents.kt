@@ -55,7 +55,7 @@ import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
-import com.upchiapas.swipemarket.model.SyncStateSummary
+import com.upchiapas.swipemarket.model.sync.SyncStateSummary
 import com.upchiapas.swipemarket.ui.theme.*
 
 /** Logotipo oficial con emblema vectorial + tipografía bicolor ("Swipe" #1F4E8C + "Market" #16213E). */

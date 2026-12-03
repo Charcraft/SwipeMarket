@@ -9,9 +9,13 @@ import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.NavType
 import androidx.navigation.compose.*
 import androidx.navigation.navArgument
-import com.upchiapas.swipemarket.model.UserRole
+import com.upchiapas.swipemarket.model.auth.UserRole
 import com.upchiapas.swipemarket.ui.views.admin.*
-import com.upchiapas.swipemarket.ui.views.auth.*
+import com.upchiapas.swipemarket.ui.views.auth.splash.*
+import com.upchiapas.swipemarket.ui.views.auth.welcome.*
+import com.upchiapas.swipemarket.ui.views.auth.login.*
+import com.upchiapas.swipemarket.ui.views.auth.register.*
+import com.upchiapas.swipemarket.ui.views.auth.recover.*
 import com.upchiapas.swipemarket.ui.views.chat.*
 import com.upchiapas.swipemarket.ui.views.deal.*
 import com.upchiapas.swipemarket.ui.views.detail.ProductDetailScreen
@@ -19,7 +23,7 @@ import com.upchiapas.swipemarket.ui.views.feed.MarketplaceScreen
 import com.upchiapas.swipemarket.ui.views.profile.*
 import com.upchiapas.swipemarket.ui.views.seller.*
 import com.upchiapas.swipemarket.ui.views.swipe.*
-import com.upchiapas.swipemarket.viewmodel.rememberAppContainer
+import com.upchiapas.swipemarket.ui.views.common.rememberAppContainer
 
 @Composable
 fun SwipeMarketNavGraph() {

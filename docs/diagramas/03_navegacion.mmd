@@ -1,0 +1,21 @@
+flowchart LR
+    SP["SplashScreen"] -->|Sin sesión| WL["WelcomeScreen"]
+    SP -->|Sesión activa| ROLE{"Rol del usuario"}
+    WL --> LG["auth/login/LoginScreen"]
+    WL --> RG["auth/register/RegisterScreen"]
+    LG --> RC["auth/recover/RecoverPasswordScreen"]
+    LG --> ROLE
+    RG -->|Cliente| ROLE
+    RG -->|Vendedor| SV["seller/SellerValidationScreen"]
+    ROLE -->|CLIENT| MK["feed/MarketplaceScreen"]
+    ROLE -->|SELLER| SC["seller/SellerCatalogScreen"]
+    ROLE -->|ADMIN| AD["admin/AdminDashboardScreen"]
+    MK --> SD["swipe/SwipeDeckScreen"]
+    MK --> PD["detail/ProductDetailScreen"]
+    SD --> FV["swipe/FavoritesScreen"]
+    PD --> CH["chat/ChatScreen"]
+    CH --> DL["deal/DealDetailScreen"]
+    DL --> RV["deal/ReviewScreen"]
+    SC --> PB["seller/PublishProductScreen"]
+    SC --> AR["chat/AutoReplyScreen"]
+    AD --> AS["AdminSellerReview / ProductReview / Reports / Users"]

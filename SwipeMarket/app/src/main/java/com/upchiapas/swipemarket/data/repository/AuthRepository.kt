@@ -1,10 +1,23 @@
 package com.upchiapas.swipemarket.data.repository
 
 import com.upchiapas.swipemarket.data.local.SwipeMarketDatabase
-import com.upchiapas.swipemarket.data.local.toEntity
-import com.upchiapas.swipemarket.data.local.toModel
-import com.upchiapas.swipemarket.data.remote.*
-import com.upchiapas.swipemarket.model.*
+import com.upchiapas.swipemarket.data.local.dao.*
+import com.upchiapas.swipemarket.data.local.entity.*
+import com.upchiapas.swipemarket.data.remote.api.*
+import com.upchiapas.swipemarket.data.remote.dto.common.*
+import com.upchiapas.swipemarket.data.remote.dto.auth.*
+import com.upchiapas.swipemarket.data.remote.dto.product.*
+import com.upchiapas.swipemarket.data.remote.dto.seller.*
+import com.upchiapas.swipemarket.data.remote.dto.chat.*
+import com.upchiapas.swipemarket.data.remote.dto.deal.*
+import com.upchiapas.swipemarket.data.remote.dto.admin.*
+import com.upchiapas.swipemarket.model.admin.*
+import com.upchiapas.swipemarket.model.auth.*
+import com.upchiapas.swipemarket.model.chat.*
+import com.upchiapas.swipemarket.model.deal.*
+import com.upchiapas.swipemarket.model.product.*
+import com.upchiapas.swipemarket.model.seller.*
+import com.upchiapas.swipemarket.model.sync.*
 import com.upchiapas.swipemarket.util.TokenStorage
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow

@@ -11,9 +11,26 @@ Este proyecto utiliza el esquema **`vAA.PRIMARIO.SECUNDARIO`** (`año.cambios_pr
 | **`SECUNDARIO`** | Cambios secundarios (correcciones de errores, ajustes de interfaz, mejoras de accesibilidad o rendimiento). | **`0`** (Línea base estable sin parches posteriores) |
 
 ### Dónde se sincroniza esta versión en el repositorio
-- **App Android:** `SwipeMarket/app/build.gradle.kts` → `versionName = "26.1.0"` y `versionCode = 260100` (`AA` + `PP` + `SS`).
+- **App Android:** `SwipeMarket/app/build.gradle.kts` → `versionName = "26.2.0"` y `versionCode = 260200` (`AA` + `PP` + `SS`).
 - **API REST:** `swipemarket-api/package.json` (`"version": "26.1.0"`) y endpoints `GET /` y `GET /health`.
-- **Control de versiones y entregas:** Etiqueta anotada en Git (`git tag v26.1.0`) y Release oficial en GitHub con `SwipeMarket-v26.1.0.apk`.
+- **Control de versiones y entregas:** Etiqueta anotada en Git (`git tag v26.2.0`) y Release oficial en GitHub con `SwipeMarket-26.2.0.apk` y `SwipeMarket-26.2.0.aab` firmados.
+
+---
+
+## [v26.2.0] — 2026-12-02 (Entrega final U4)
+
+### Correcciones de arquitectura MVVM (revisión final de asignatura)
+- **DAOs y Entidades Room por separado:** se dividió `Daos.kt` en 7 archivos independientes bajo `data/local/dao/` (`UserDao.kt`, `CatalogDao.kt`, `ProductDao.kt`, `SwipeDao.kt`, `ChatDao.kt`, `DealDao.kt`, `SyncQueueDao.kt`) y `Entities.kt` en 12 archivos bajo `data/local/entity/` (una entidad y sus mappers por archivo).
+- **Capa remota y DTOs por separado:** se movió `ApiResult.kt`, `ApiError.kt`, `ApiErrorMapper.kt`, `SwipeMarketApi.kt` y `RetrofitClient.kt` a `data/remote/api/`, y se separó `RemoteDtos.kt` en 39 archivos individuales agrupados por dominio en `data/remote/dto/{common,auth,product,seller,chat,deal,admin}/`.
+- **Repositorios individuales:** se separó `AdminAndReportRepositories.kt` en `AdminRepository.kt` y `ReportRepository.kt` (9 repositorios independientes).
+- **Modelos de dominio por carpeta y archivo:** se eliminó `ApiResult` de `model/` y se separaron los 25 modelos/enums en archivos individuales dentro de `model/{admin,auth,chat,deal,product,seller,sync}/`.
+- **Presentación MVVM (`Screen` + `ViewModel` + `UiState` co-ubicados):** se eliminó la carpeta global `viewmodel/`, se separaron los flujos de autenticación (`ui/views/auth/{splash,welcome,login,register,recover}/`) y cada vista quedó junto a su `*ViewModel.kt` y su archivo `*UiState.kt` independiente dentro de `ui/views/<modulo>/`.
+
+### Empaquetado Release, firma digital y documentación técnica
+- Configuración de compilación **Release** con **R8** (`isMinifyEnabled = true`, `isShrinkResources = true`) y reglas `rules.keep` para Retrofit/Gson/Room/Tink.
+- Generación de **KeyStore PKCS12 (RSA 2048 bits)** externo al repositorio y firma digital configurada vía `keystore.properties` (excluido en `.gitignore`).
+- Generación y verificación criptográfica (`apksigner` + `jarsigner` + `SHA-256`) de **`SwipeMarket-26.2.0.apk`** y **`SwipeMarket-26.2.0.aab`**.
+- Elaboración del **Manual Técnico oficial completo (`docs/Manual_Tecnico_SwipeMarket_26.2.0.pdf`)** conforme a la plantilla de la asignatura (apartados 01 al 10 con diagramas de arquitectura, ER, secuencia, despliegue y evidencias reales).
 
 ---
 

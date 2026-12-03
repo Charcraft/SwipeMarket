@@ -1,7 +1,20 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.ksp)
+}
+
+val keystoreProps = Properties().apply {
+    val candidates = listOf(
+        rootProject.file("keystore.properties"),
+        file("C:/Users/marti/keystores/swipemarket/keystore.properties"),
+    )
+    val found = candidates.firstOrNull { it.exists() }
+    if (found != null) {
+        found.inputStream().use { load(it) }
+    }
 }
 
 android {
@@ -14,8 +27,8 @@ android {
         applicationId = "com.upchiapas.swipemarket"
         minSdk = 24
         targetSdk = 35
-        versionCode = 260100
-        versionName = "26.1.0"
+        versionCode = 260200
+        versionName = "26.2.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
@@ -25,9 +38,29 @@ android {
         buildConfigField("String", "API_BASE_URL", "\"$apiUrl\"")
     }
 
+    signingConfigs {
+        create("release") {
+            val sf = keystoreProps.getProperty("storeFile")
+            if (!sf.isNullOrBlank()) {
+                storeFile = file(sf)
+                storePassword = keystoreProps.getProperty("storePassword")
+                keyAlias = keystoreProps.getProperty("keyAlias")
+                keyPassword = keystoreProps.getProperty("keyPassword")
+            }
+        }
+    }
+
     buildTypes {
         release {
-            isMinifyEnabled = false
+            isMinifyEnabled = true
+            isShrinkResources = true
+            proguardFiles(
+                getDefaultProguardFile("proguard-android-optimize.txt"),
+                "src/main/keepRules/rules.keep",
+            )
+            if (!keystoreProps.getProperty("storeFile").isNullOrBlank()) {
+                signingConfig = signingConfigs.getByName("release")
+            }
         }
     }
 

@@ -1,0 +1,13 @@
+erDiagram
+    USER_PROFILE ||--o{ PRODUCT : publica
+    CATEGORY ||--o{ PRODUCT : clasifica
+    ZONE ||--o{ USER_PROFILE : ubica
+    USER_PROFILE ||--o{ SWIPE : registra
+    PRODUCT ||--o{ SWIPE : recibe
+    USER_PROFILE ||--o{ CONVERSATION : participa
+    PRODUCT ||--o{ CONVERSATION : origina
+    CONVERSATION ||--o{ MESSAGE : contiene
+    CONVERSATION ||--o| DEAL : formaliza
+    USER_PROFILE ||--o{ USER_PREFERENCE : acumula
+    USER_PROFILE ||--o| AUTO_REPLY : configura
+    USER_PROFILE ||--o{ PENDING_SYNC_QUEUE : encola

@@ -7,7 +7,7 @@ import coil.ImageLoaderFactory
 import coil.disk.DiskCache
 import coil.memory.MemoryCache
 import com.upchiapas.swipemarket.data.local.SwipeMarketDatabase
-import com.upchiapas.swipemarket.data.remote.RetrofitClient
+import com.upchiapas.swipemarket.data.remote.api.RetrofitClient
 import com.upchiapas.swipemarket.data.repository.*
 import com.upchiapas.swipemarket.data.sync.SyncManager
 import com.upchiapas.swipemarket.util.NetworkMonitor

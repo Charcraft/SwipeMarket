@@ -1,0 +1,35 @@
+- Entry base/root/META-INF/androidx.vectordrawable_vectordrawable-animated.version is signed in JarFile but is not signed in JarInputStream
+- Entry base/root/META-INF/androidx.vectordrawable_vectordrawable.version is signed in JarFile but is not signed in JarInputStream
+- Entry base/root/META-INF/androidx.versionedparcelable_versionedparcelable.version is signed in JarFile but is not signed in JarInputStream
+- Entry base/root/META-INF/androidx.window_window-core.version is signed in JarFile but is not signed in JarInputStream
+- Entry base/root/META-INF/androidx.window_window.version is signed in JarFile but is not signed in JarInputStream
+- Entry base/root/META-INF/androidx.work_work-runtime-ktx.version is signed in JarFile but is not signed in JarInputStream
+- Entry base/root/META-INF/androidx.work_work-runtime.version is signed in JarFile but is not signed in JarInputStream
+- Entry base/root/META-INF/androidx/annotation/annotation/LICENSE.txt is signed in JarFile but is not signed in JarInputStream
+- Entry base/root/META-INF/androidx/collection/collection-ktx/LICENSE.txt is signed in JarFile but is not signed in JarInputStream
+- Entry base/root/META-INF/androidx/collection/collection/LICENSE.txt is signed in JarFile but is not signed in JarInputStream
+- Entry base/root/META-INF/androidx/datastore/datastore-core-okio/LICENSE.txt is signed in JarFile but is not signed in JarInputStream
+- Entry base/root/META-INF/androidx/datastore/datastore-preferences-external-protobuf/LICENSE.txt is signed in JarFile but is not signed in JarInputStream
+- Entry base/root/META-INF/androidx/datastore/datastore-preferences-proto/LICENSE.txt is signed in JarFile but is not signed in JarInputStream
+- Entry base/root/META-INF/androidx/lifecycle/lifecycle-common-java8/LICENSE.txt is signed in JarFile but is not signed in JarInputStream
+- Entry base/root/META-INF/androidx/lifecycle/lifecycle-common/LICENSE.txt is signed in JarFile but is not signed in JarInputStream
+- Entry base/root/META-INF/androidx/room/room-common/LICENSE.txt is signed in JarFile but is not signed in JarInputStream
+- Entry base/root/META-INF/com/android/build/gradle/app-metadata.properties is signed in JarFile but is not signed in JarInputStream
+- Entry base/root/META-INF/kotlinx_coroutines_android.version is signed in JarFile but is not signed in JarInputStream
+- Entry base/root/META-INF/kotlinx_coroutines_core.version is signed in JarFile but is not signed in JarInputStream
+- Entry base/root/META-INF/services/fa is signed in JarFile but is not signed in JarInputStream
+- Entry base/root/META-INF/services/s40 is signed in JarFile but is not signed in JarInputStream
+- Entry base/root/META-INF/version-control-info.textproto is signed in JarFile but is not signed in JarInputStream
+- Entry base/root/kotlin/annotation/annotation.kotlin_builtins is signed in JarFile but is not signed in JarInputStream
+- Entry base/root/kotlin/collections/collections.kotlin_builtins is signed in JarFile but is not signed in JarInputStream
+- Entry base/root/kotlin/concurrent/atomics/atomics.kotlin_builtins is signed in JarFile but is not signed in JarInputStream
+- Entry base/root/kotlin/coroutines/coroutines.kotlin_builtins is signed in JarFile but is not signed in JarInputStream
+- Entry base/root/kotlin/internal/internal.kotlin_builtins is signed in JarFile but is not signed in JarInputStream
+- Entry base/root/kotlin/kotlin.kotlin_builtins is signed in JarFile but is not signed in JarInputStream
+- Entry base/root/kotlin/ranges/ranges.kotlin_builtins is signed in JarFile but is not signed in JarInputStream
+- Entry base/root/kotlin/reflect/reflect.kotlin_builtins is signed in JarFile but is not signed in JarInputStream
+- Entry base/root/okhttp3/internal/publicsuffix/NOTICE is signed in JarFile but is not signed in JarInputStream
+- Entry base/root/okhttp3/internal/publicsuffix/publicsuffixes.gz is signed in JarFile but is not signed in JarInputStream
+- Entry META-INF/MANIFEST.MF is signed in JarFile but is not signed in JarInputStream
+
+The signer certificate will expire on 2054-04-19.

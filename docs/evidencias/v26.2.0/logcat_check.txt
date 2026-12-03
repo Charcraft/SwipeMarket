@@ -1,0 +1,1 @@
+AndroidRuntime:E (com.upchiapas.swipemarket) -> 0 crashes / 0 FATAL EXCEPTION en motorola moto g53 5G (Android 13, API 33, arm64-v8a)

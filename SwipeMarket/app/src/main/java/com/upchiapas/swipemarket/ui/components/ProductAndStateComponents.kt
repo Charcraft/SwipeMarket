@@ -41,8 +41,8 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import coil.compose.SubcomposeAsyncImage
 import com.upchiapas.swipemarket.R
-import com.upchiapas.swipemarket.model.Product
-import com.upchiapas.swipemarket.model.SyncStatus
+import com.upchiapas.swipemarket.model.product.Product
+import com.upchiapas.swipemarket.model.sync.SyncStatus
 import com.upchiapas.swipemarket.ui.theme.*
 import com.upchiapas.swipemarket.util.Formatters
 

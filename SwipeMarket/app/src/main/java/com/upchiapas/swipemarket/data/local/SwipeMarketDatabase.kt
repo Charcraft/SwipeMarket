@@ -1,5 +1,7 @@
 package com.upchiapas.swipemarket.data.local
 
+import com.upchiapas.swipemarket.data.local.dao.*
+import com.upchiapas.swipemarket.data.local.entity.*
 import android.content.Context
 import androidx.room.Database
 import androidx.room.Room

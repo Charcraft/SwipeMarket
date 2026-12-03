@@ -1,0 +1,36 @@
+apksigner.bat : WARNING: A restricted method in java.lang.System has 
+been called
+En línea: 19 Carácter: 3
++   & $apksigner verify --verbose --print-certs 
+"$out\SwipeMarket-26.2. ...
++   
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (WARNING: A rest...has be 
+   en called:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+WARNING: java.lang.System::loadLibrary has been called by 
+org.conscrypt.NativeLibraryUtil in an unnamed module (file:/C:/Users/m
+arti/AppData/Local/Android/Sdk/build-tools/36.0.0/lib/apksigner.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning 
+for callers in this module
+WARNING: Restricted methods will be blocked in a future release 
+unless native access is enabled
+
+Verifies
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): false
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+Signer #1 certificate DN: CN=Jahaziel Valencia Diaz, OU=IT2ID, O=Universidad Politecnica de Chiapas, L=Tuxtla Gutierrez, ST=Chiapas, C=MX
+Signer #1 certificate SHA-256 digest: 6c7d6741b39805025536232ec5012fb843e7c56f060180f0c0b6eec7b3bd301a
+Signer #1 certificate SHA-1 digest: 346ab7e775e6a6808a50ff46e08e68683f28d7fd
+Signer #1 certificate MD5 digest: 09114495ee092c68fca4acc42f9d6328
+Signer #1 key algorithm: RSA
+Signer #1 key size (bits): 2048
+Signer #1 public key SHA-256 digest: 15796e38de5fec60ce9d700e87805b8f2c9da447aea83ac5c137ae988cb6d3a7
+Signer #1 public key SHA-1 digest: 15ba194fd455da7a9218464e2b55e4e02e59c494
+Signer #1 public key MD5 digest: fb85c4f489c99cadb0f10ceb5a771da1
