@@ -1,12 +1,31 @@
-# Add project specific R8 rules here.
-# AGP will combine all keep rule files in src/main/keepRules to pass to R8
-#
-# For more details, see
-#   https://d.android.com/r/tools/r8/keep-rules
+# ==============================================================================
+# SwipeMarket — Reglas R8 / ProGuard para compilación Release (v26.2.0)
+# ==============================================================================
 
-# If your project uses WebView with JS, uncomment the following
-# and specify the fully qualified class name to the JavaScript interface
-# class:
-#-keepclassmembers class fqcn.of.javascript.interface.for.webview {
-#   public *;
-#}
+# Preservar atributos necesarios para Retrofit, Gson, Kotlin y Room
+-keepattributes Signature, InnerClasses, EnclosingMethod, RuntimeVisibleAnnotations, RuntimeVisibleParameterAnnotations, AnnotationDefault
+
+# DTOs remotos y modelos serializados con Gson
+-keep class com.upchiapas.swipemarket.data.remote.dto.** { *; }
+-keep class com.upchiapas.swipemarket.data.remote.api.** { *; }
+-keep class com.upchiapas.swipemarket.model.** { *; }
+-keep class com.upchiapas.swipemarket.data.local.entity.** { *; }
+
+# Retrofit interfaces y métodos suspend
+-keep,allowobfuscation,allowshrinking interface retrofit2.Call
+-keep,allowobfuscation,allowshrinking class retrofit2.Response
+-keep,allowobfuscation,allowshrinking class kotlin.coroutines.Continuation
+-if interface * { @retrofit2.http.* <methods>; }
+-keep,allowobfuscation interface <1> { @retrofit2.http.* <methods>; }
+
+# OkHttp / Okio
+-dontwarn okhttp3.**
+-dontwarn okio.**
+-dontwarn javax.annotation.**
+-dontwarn org.conscrypt.**
+-dontwarn org.bouncycastle.**
+-dontwarn org.openjsse.**
+
+# Google Tink (cifrado de sesión con Android Keystore)
+-keep class com.google.crypto.tink.** { *; }
+-dontwarn com.google.crypto.tink.**
