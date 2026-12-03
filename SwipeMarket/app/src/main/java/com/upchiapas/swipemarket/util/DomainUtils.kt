@@ -1,6 +1,6 @@
 package com.upchiapas.swipemarket.util
 
-import com.upchiapas.swipemarket.model.Product
+import com.upchiapas.swipemarket.model.product.Product
 import java.text.NumberFormat
 import java.util.Locale
 import kotlin.math.atan2

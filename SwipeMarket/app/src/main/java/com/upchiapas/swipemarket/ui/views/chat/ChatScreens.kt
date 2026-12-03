@@ -35,13 +35,25 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.upchiapas.swipemarket.model.ChatMessage
-import com.upchiapas.swipemarket.model.SyncStatus
-import com.upchiapas.swipemarket.model.UserRole
+import com.upchiapas.swipemarket.model.chat.ChatMessage
+import com.upchiapas.swipemarket.model.sync.SyncStatus
+import com.upchiapas.swipemarket.model.auth.UserRole
 import com.upchiapas.swipemarket.ui.components.*
 import com.upchiapas.swipemarket.ui.theme.*
 import com.upchiapas.swipemarket.util.Formatters
-import com.upchiapas.swipemarket.viewmodel.*
+import com.upchiapas.swipemarket.ui.views.common.*
+import com.upchiapas.swipemarket.ui.views.auth.splash.*
+import com.upchiapas.swipemarket.ui.views.auth.welcome.*
+import com.upchiapas.swipemarket.ui.views.auth.login.*
+import com.upchiapas.swipemarket.ui.views.auth.register.*
+import com.upchiapas.swipemarket.ui.views.auth.recover.*
+import com.upchiapas.swipemarket.ui.views.swipe.*
+import com.upchiapas.swipemarket.ui.views.feed.*
+import com.upchiapas.swipemarket.ui.views.detail.*
+import com.upchiapas.swipemarket.ui.views.deal.*
+import com.upchiapas.swipemarket.ui.views.profile.*
+import com.upchiapas.swipemarket.ui.views.seller.*
+import com.upchiapas.swipemarket.ui.views.admin.*
 
 /** Vista 6.2: Lista de conversaciones con polling cada 20 s (ConversationsViewModel). */
 @OptIn(ExperimentalMaterial3Api::class)

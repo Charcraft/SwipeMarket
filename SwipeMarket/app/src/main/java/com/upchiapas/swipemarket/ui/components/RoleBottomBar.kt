@@ -8,7 +8,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import com.upchiapas.swipemarket.model.UserRole
+import com.upchiapas.swipemarket.model.auth.UserRole
 import com.upchiapas.swipemarket.ui.theme.*
 
 data class BottomNavDestination(

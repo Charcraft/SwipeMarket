@@ -1,8 +1,8 @@
 package com.upchiapas.swipemarket
 
-import com.upchiapas.swipemarket.data.remote.ApiErrorMapper
-import com.upchiapas.swipemarket.model.ApiError
-import com.upchiapas.swipemarket.model.Product
+import com.upchiapas.swipemarket.data.remote.api.ApiErrorMapper
+import com.upchiapas.swipemarket.data.remote.api.ApiError
+import com.upchiapas.swipemarket.model.product.Product
 import com.upchiapas.swipemarket.util.Formatters
 import com.upchiapas.swipemarket.util.HaversineUtil
 import com.upchiapas.swipemarket.util.RecommendationEngine

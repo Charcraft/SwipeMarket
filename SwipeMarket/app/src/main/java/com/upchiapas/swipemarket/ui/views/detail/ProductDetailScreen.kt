@@ -1,5 +1,6 @@
 package com.upchiapas.swipemarket.ui.views.detail
 
+import com.upchiapas.swipemarket.ui.views.common.*
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.spring
@@ -38,9 +39,8 @@ import com.upchiapas.swipemarket.ui.components.*
 import com.upchiapas.swipemarket.ui.theme.*
 import com.upchiapas.swipemarket.ui.views.profile.ReportModalSheet
 import com.upchiapas.swipemarket.util.Formatters
-import com.upchiapas.swipemarket.viewmodel.ProductDetailViewModel
-import com.upchiapas.swipemarket.viewmodel.appViewModel
-import com.upchiapas.swipemarket.viewmodel.rememberAppContainer
+import com.upchiapas.swipemarket.ui.views.common.appViewModel
+import com.upchiapas.swipemarket.ui.views.common.rememberAppContainer
 
 /** Vista 6.1: Detalle de producto con galería multi-foto parallax, accesibilidad AA y protección de precio. */
 @OptIn(ExperimentalMaterial3Api::class)

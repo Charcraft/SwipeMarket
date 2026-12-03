@@ -1,5 +1,6 @@
 package com.upchiapas.swipemarket.ui.views.feed
 
+import com.upchiapas.swipemarket.ui.views.common.*
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.horizontalScroll
@@ -27,12 +28,18 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.upchiapas.swipemarket.model.*
+import com.upchiapas.swipemarket.model.admin.*
+import com.upchiapas.swipemarket.model.auth.*
+import com.upchiapas.swipemarket.model.chat.*
+import com.upchiapas.swipemarket.model.deal.*
+import com.upchiapas.swipemarket.model.product.*
+import com.upchiapas.swipemarket.model.seller.*
+import com.upchiapas.swipemarket.model.sync.*
+import com.upchiapas.swipemarket.data.remote.api.*
 import com.upchiapas.swipemarket.ui.components.*
 import com.upchiapas.swipemarket.ui.theme.*
-import com.upchiapas.swipemarket.viewmodel.MarketplaceViewModel
-import com.upchiapas.swipemarket.viewmodel.appViewModel
-import com.upchiapas.swipemarket.viewmodel.rememberAppContainer
+import com.upchiapas.swipemarket.ui.views.common.appViewModel
+import com.upchiapas.swipemarket.ui.views.common.rememberAppContainer
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
